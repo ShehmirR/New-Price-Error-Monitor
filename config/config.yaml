@@ -1,0 +1,72 @@
+redis_url: "redis://localhost:6380"
+log_level: "info"
+
+discord_webhook_url:
+  50_percent_discount: "https://discord.com/api/webhooks/.../..." #TODO: Replace with actual webhook URLs
+  60_percent_discount: "https://discord.com/api/webhooks/.../..."
+  70_percent_discount: "https://discord.com/api/webhooks/.../..."
+  80_percent_discount: "https://discord.com/api/webhooks/.../..."
+  90_percent_discount: "https://discord.com/api/webhooks/.../..."
+
+
+enable_discord: true
+test_mode: false
+
+detection:
+  min_absolute_price: 0.00
+  min_discount_percent: 50.0
+  min_original_price: 1.00
+  penny_pricing_trigger: 0.01
+  high_value_threshold: 10000.00
+
+alerts:
+  dedupe_window: 24h
+  max_alerts_per_minute: 1000
+  alert_retry_attempts: 2
+
+sites:
+  # - name: "CycleGear"
+  #   domain: "cyclegear.com"
+  #   parser: "cyclegear"
+  #   workers: 50
+  #   max_retries: 2
+  #   discovery_mode: "replace"
+  #   discovery_enabled: true
+  #   discovery_interval: 24h
+  #   alert_cleanup_interval: 48h
+  #   check_interval: 30m
+  #   request_timeout: 10s
+
+  - name: "BestBuy"
+    domain: "bestbuy.com"
+    parser: "bestbuy"
+    workers: 50
+    max_retries: 5
+    discovery_mode: "replace"
+    discovery_enabled: true
+    discovery_interval: 10m
+    alert_cleanup_interval: 48h
+    check_interval: 10m
+    request_timeout: 15s
+
+  # - name: "Amazon"
+  #   domain: "amazon.com"
+  #   workers: 500
+  #   check_interval: 300s  # 5 min (slower due to size)
+  #   rate_limit: 50        # Be more conservative
+  #   request_timeout: 15s
+  #   max_retries: 3
+  #   # NO sitemap_url - uses custom discovery
+  #   parser: "amazon"
+  #   discovery_method: "file"  # or "bestsellers", "api", etc.
+  #   discovery_source: "data/amazon_asins.txt"  # custom field
+
+  # - name: "Carhartt"
+  #   domain: "carhartt.com"
+  #   workers: 80
+  #   check_interval: 90s
+  #   rate_limit: 150
+  #   request_timeout: 10s
+  #   max_retries: 3
+  #   sitemap_url: "https://www.carhartt.com/sitemap.xml"
+  #   parser: "carhartt"

@@ -1,0 +1,22 @@
+[Unit]
+Description=Price Error Monitor
+After=network.target redis.service
+Requires=redis.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/price-monitor
+ExecStart=/home/ubuntu/price-monitor/bin/monitor
+Restart=always
+RestartSec=10
+Environment="REDIS_URL=localhost:6379"
+EnvironmentFile=-/home/ubuntu/price-monitor/.env
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=price-monitor
+
+[Install]
+WantedBy=multi-user.target
